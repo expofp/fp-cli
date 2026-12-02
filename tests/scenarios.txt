@@ -29,7 +29,7 @@
 #   nofile <file>       the file does not exist
 
 # fp's own words
-version | | . | --version | 0 | out 0.2.1
+version | | . | --version | 0 | out 0.2.2
 no pin, no word | | . | | 2 | out fp init <pointer> ; out usage: fp
 no pin, a word | | . | guide | 2 | out no .fp here or in any folder above ; out usage: fp
 words take no arguments | | . | where now | 2 | out fp where takes no arguments
