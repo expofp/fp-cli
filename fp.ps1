@@ -4,7 +4,7 @@
 Set-StrictMode -Version 3.0
 $ErrorActionPreference = 'Stop'
 
-$FpVersion = '0.2.1'
+$FpVersion = '0.2.2'
 $AgentsLine = 'Run `fp guide` first and follow it.'
 $ClaudeLine = '@AGENTS.md'
 if ($IsWindows) {

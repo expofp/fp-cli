@@ -4,7 +4,7 @@
 # shellcheck disable=SC2015,SC2016,SC2088 # A && B || die is meant; backticks and ~ are text
 set -f
 
-FP_VERSION=0.2.1
+FP_VERSION=0.2.2
 AGENTS_LINE='Run `fp guide` first and follow it.'
 CLAUDE_LINE='@AGENTS.md'
 CACHE=$HOME/.cache/fp
