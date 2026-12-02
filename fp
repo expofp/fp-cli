@@ -4,7 +4,7 @@
 # shellcheck disable=SC2015,SC2016,SC2088 # A && B || die is meant; backticks and ~ are text
 set -f
 
-FP_VERSION=0.2.1
+FP_VERSION=0.2.2
 AGENTS_LINE='Run `fp guide` first and follow it.'
 CLAUDE_LINE='@AGENTS.md'
 CACHE=$HOME/.cache/fp
@@ -178,14 +178,19 @@ cmd_init() {
 		printf '%s\n' \
 			'usage: fp init <pointer>   pin this folder: writes .fp, AGENTS.md and CLAUDE.md' \
 			'a pointer: /abs/path | ~/path | git:<host>/<owner>/<repo>@<branch> | <command> [args]' \
-			'refused where a .fp exists: change it with fp pin <pointer> (or fp upgrade for a git pin)'
+			'where a .fp exists, it is kept and only AGENTS.md and CLAUDE.md are written:' \
+			'change the pin with fp pin <pointer> (or fp upgrade for a git pin)'
 		return
 		;;
 	esac
-	[ -e .fp ] && die ".fp already exists here; change it with fp pin <pointer> (or fp upgrade for a git pin)"
-	check_pointer "$*"
-	write_pin .fp "$LINE"
-	say ".fp: $LINE"
+	if [ -e .fp ]; then
+		# Pinned here already: the pin is kept, the agents' files written where missing.
+		say ".fp already exists here, kept; change it with fp pin <pointer> (or fp upgrade for a git pin)"
+	else
+		check_pointer "$*"
+		write_pin .fp "$LINE"
+		say ".fp: $LINE"
+	fi
 	add_line AGENTS.md "$AGENTS_LINE"
 	add_line CLAUDE.md "$CLAUDE_LINE"
 }

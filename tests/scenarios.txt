@@ -29,7 +29,7 @@
 #   nofile <file>       the file does not exist
 
 # fp's own words
-version | | . | --version | 0 | out 0.2.1
+version | | . | --version | 0 | out 0.2.2
 no pin, no word | | . | | 2 | out fp init <pointer> ; out usage: fp
 no pin, a word | | . | guide | 2 | out no .fp here or in any folder above ; out usage: fp
 words take no arguments | | . | where now | 2 | out fp where takes no arguments
@@ -44,7 +44,9 @@ init a path | repo . ; target t1 | . | init $W/t1 | 0 | first .fp $W/t1 ; first 
 init writes only those | target t1 | . | init $W/t1 | 0 | nofile .git ; nofile .fp.local ; noout t1:
 init keeps AGENTS.md and CLAUDE.md | target t1 ; write AGENTS.md # Rules ; write CLAUDE.md # Claude | . | init $W/t1 | 0 | first AGENTS.md Run `fp guide` first and follow it. ; has AGENTS.md # Rules ; first CLAUDE.md @AGENTS.md ; has CLAUDE.md # Claude
 init leaves a present line alone | target t1 ; write AGENTS.md Run `fp guide` first and follow it. | . | init $W/t1 | 0 | out AGENTS.md: has the line, kept
-init refuses a second .fp | target t1 ; fp . init $W/t1 | . | init $W/t1 | 1 | out .fp already exists here ; out fp pin <pointer> ; out fp upgrade
+init beside a .fp keeps it, writes AGENTS.md and CLAUDE.md | target t1 ; target t2 ; write .fp $W/t1 | . | init $W/t2 | 0 | first .fp $W/t1 ; out .fp already exists here, kept ; out fp pin <pointer> ; out fp upgrade ; first AGENTS.md Run `fp guide` first and follow it. ; first CLAUDE.md @AGENTS.md
+init beside a .fp checks no pointer | write .fp fpecho hi | . | init nosuchtool x | 0 | first .fp fpecho hi ; noout is not on the PATH ; first AGENTS.md Run `fp guide` first and follow it.
+init twice keeps the pin and the lines | target t1 ; fp . init $W/t1 | . | init $W/t1 | 0 | first .fp $W/t1 ; out .fp already exists here, kept ; out AGENTS.md: has the line, kept ; out CLAUDE.md: has the line, kept
 init a path with no bin/fp | dir t1 | . | init $W/t1 | 1 | out $W/t1/bin/fp ; out not found ; nofile .fp ; nofile AGENTS.md
 init a relative path | | . | init ./t1 | 1 | out a path pin must be absolute or start with ~/ ; nofile .fp
 init a ~ path | target home/t9 | . | init ~/t9 | 0 | first .fp ~/t9

@@ -4,7 +4,7 @@
 Set-StrictMode -Version 3.0
 $ErrorActionPreference = 'Stop'
 
-$FpVersion = '0.2.1'
+$FpVersion = '0.2.2'
 $AgentsLine = 'Run `fp guide` first and follow it.'
 $ClaudeLine = '@AGENTS.md'
 if ($IsWindows) {
@@ -178,13 +178,18 @@ function Invoke-Init([string[]]$Rest) {
 	if ($Rest[0] -ceq '--help' -or $Rest[0] -ceq '-h') {
 		Say 'usage: fp init <pointer>   pin this folder: writes .fp, AGENTS.md and CLAUDE.md'
 		Say 'a pointer: /abs/path | ~/path | git:<host>/<owner>/<repo>@<branch> | <command> [args]'
-		Say 'refused where a .fp exists: change it with fp pin <pointer> (or fp upgrade for a git pin)'
+		Say 'where a .fp exists, it is kept and only AGENTS.md and CLAUDE.md are written:'
+		Say 'change the pin with fp pin <pointer> (or fp upgrade for a git pin)'
 		return
 	}
-	if (Test-Path -LiteralPath (Join-Path $Cwd '.fp')) { Die '.fp already exists here; change it with fp pin <pointer> (or fp upgrade for a git pin)' }
-	$line = Test-Pointer ($Rest -join ' ')
-	Write-PinFile (Join-Path $Cwd '.fp') $line
-	Say ".fp: $line"
+	if (Test-Path -LiteralPath (Join-Path $Cwd '.fp')) {
+		# Pinned here already: the pin is kept, the agents' files written where missing.
+		Say '.fp already exists here, kept; change it with fp pin <pointer> (or fp upgrade for a git pin)'
+	} else {
+		$line = Test-Pointer ($Rest -join ' ')
+		Write-PinFile (Join-Path $Cwd '.fp') $line
+		Say ".fp: $line"
+	}"
 	Add-Line 'AGENTS.md' $AgentsLine
 	Add-Line 'CLAUDE.md' $ClaudeLine
 }
